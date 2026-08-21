@@ -1,0 +1,94 @@
+---
+title: API Keys
+description: Create and manage API keys for programmatic access to your SShark data.
+---
+
+API keys provide programmatic access to your SShark profile and keys without requiring interactive login.
+
+## Creating an API Key
+
+From your profile page:
+
+1. Navigate to the API Keys section
+2. Click "Create API Key"
+3. Provide a name and optional description
+4. Configure optional settings:
+   - **Scopes**: Limit what the key can access
+   - **Expiration**: Set automatic expiration date
+   - **Claims**: Add custom metadata
+5. Copy the generated key immediately — it won't be shown again
+
+API keys follow the format `ak_*`.
+
+## Using API Keys
+
+Include your API key in the Authorization header:
+
+```bash
+curl -H "Authorization: Bearer ak_your_key_here" \
+  https://sshark.app/api/v1/me/keys
+```
+
+API keys have the same permissions as your user account but can be scoped to specific operations.
+
+## Managing API Keys
+
+### Viewing Active Keys
+
+The API Keys page displays:
+- Key name and description
+- Creation date
+- Last used date
+- Expiration status
+- Scopes (if configured)
+
+### Revoking Keys
+
+Delete an API key to immediately invalidate it:
+
+1. Find the key in your API Keys list
+2. Click the delete button
+3. Confirm deletion
+
+Deleted keys cannot be restored.
+
+## Security Best Practices
+
+- **Store securely**: Treat API keys like passwords. Never commit them to version control.
+- **Use scopes**: Limit each key to only the permissions it needs.
+- **Set expiration**: Create keys with expiration dates for temporary integrations.
+- **Rotate regularly**: Delete old keys and create new ones periodically.
+- **Monitor usage**: Check the "Last used" date to identify unused keys.
+
+## Common Use Cases
+
+### CI/CD Integration
+
+Create a scoped key for automated builds:
+
+```bash
+# Refresh keys in CI pipeline
+curl -X POST \
+  -H "Authorization: Bearer $SSHARK_API_KEY" \
+  https://sshark.app/api/v1/me/keys/refresh
+```
+
+### Monitoring Scripts
+
+Poll task status programmatically:
+
+```bash
+# Check refresh task status
+curl -H "Authorization: Bearer $SSHARK_API_KEY" \
+  https://sshark.app/api/v1/me/tasks/01234567-89ab-cdef
+```
+
+### Backup Automation
+
+Export your keys on a schedule:
+
+```bash
+# Download all keys
+curl -H "Authorization: Bearer $SSHARK_API_KEY" \
+  https://sshark.app/api/v1/me/keys > my-keys.json
+```
