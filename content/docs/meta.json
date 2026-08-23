@@ -3,6 +3,7 @@
   "title": "Docs",
   "description": "Search SSH and GPG public keys from GitHub and GitLab",
   "pages": [
-    "index"
+    "index",
+    "api-keys"
   ]
 }
