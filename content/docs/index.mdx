@@ -129,8 +129,8 @@ From your profile page:
 
 Generate API keys for CLI tools and scripts. API keys allow programmatic access to the SShark API for automation and integrations.
 
-- **Format** — API keys use the prefix `ak_*`
-- **Authentication** — Use as a bearer token in the `Authorization` header
+- **Format** — Each key has an ID (`ak_*`) and a secret (`sk_test_*`)
+- **Authentication** — Use the secret as a bearer token in the `Authorization` header
 - **Management** — View and revoke keys from your profile page
 - **Use cases** — Automation scripts, CLI tools, CI/CD pipelines
 

@@ -12,16 +12,16 @@ From your profile page:
 1. Navigate to the API Keys section
 2. Click "Create API Key"
 3. Provide a name and optional description
-4. Copy the generated key immediately — it won't be shown again
+4. Copy the generated secret immediately — it won't be shown again
 
-API keys follow the format `ak_*`.
+Each API key has an ID (`ak_*`) and a secret (`sk_test_*`). Use the secret for authentication.
 
 ## Using API Keys
 
-Include your API key in the Authorization header:
+Include your API key secret in the Authorization header:
 
 ```bash
-curl -H "Authorization: Bearer ak_your_key_here" \
+curl -H "Authorization: Bearer sk_test_your_secret_here" \
   https://sshark.app/api/v1/me/keys
 ```
 
