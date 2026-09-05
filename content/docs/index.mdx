@@ -5,6 +5,15 @@ description: Learn how to search and query SSH and GPG keys effectively.
 
 First off, thank you for using `sshark.app`
 
+## Choosing Key Type
+
+SShark searches both SSH and GPG public keys. Use the key type selector above the search box to switch between:
+
+- **SSH Keys** — Search for SSH public keys (default)
+- **GPG Keys** — Search for GPG/PGP public keys
+
+The search interface adapts to show fields and options relevant to the selected key type. You can also switch key types using the URL parameter `?type=ssh` or `?type=gpg`.
+
 ## Basic Search
 
 Simply type a username or search term:
@@ -12,7 +21,7 @@ Simply type a username or search term:
 merlindorin
 ```
 
-By default, this searches across `source.username` and `source.provider` fields.
+By default, this searches across `source.username` and `source.provider` fields for the selected key type.
 
 ## Field-Specific Search
 
