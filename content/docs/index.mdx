@@ -120,7 +120,21 @@ Your profile lives at `/@username` and displays:
 
 - All connected provider accounts (GitHub, GitLab)
 - SSH and GPG keys verified against those accounts
-- Download links for `authorized_keys` format (/@username.keys) and GPG armor (/@username.gpg)
+- Download links for verified keys in `authorized_keys` format (`/@username.keys`) and GPG armor (`/@username.gpg`)
+
+### Downloading Keys
+
+SShark provides two addressing schemes for downloading keys:
+
+**Account Downloads** (verified keys only):
+- `/@username.keys` — SSH keys from a claimed SShark account (verified ownership via provider OAuth)
+- `/@username.gpg` — GPG keys from a claimed SShark account (verified ownership via provider OAuth)
+
+**Username Downloads** (all indexed keys):
+- `/username.keys` — All SSH keys SShark has indexed under that username, from any provider
+- GPG keys are only available for claimed accounts (`/@username.gpg`) to ensure verified ownership
+
+Use account downloads (`/@username`) when you need proof that the keys belong to who you think they do. Use username downloads (`/username`) when you're gathering all publicly available keys for that name across providers.
 
 ### Verified Badge
 
